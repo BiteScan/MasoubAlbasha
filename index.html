@@ -56,35 +56,4 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.toggleAttribute('aria-current',on);if(on){const n=a.parentNode,r=a.getBoundingClientRect(),b=n.getBoundingClientRect();n.scrollBy({left:r.left+r.width/2-b.left-b.width/2})}})}),{rootMargin:'-30% 0px -60% 0px'});
 document.querySelectorAll('section').forEach(s=>spy.observe(s));
 if(calm)return;const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.22,.8,.24,1)'});rv.unobserve(e.target)}}));
-document.querySelectorAll('article').forEach(a=>rv.observe(a))})()</script><div id="ed" dir="rtl"><style id="edcss">
-#ed{position:fixed;bottom:0;inset-inline:0;z-index:99;background:#222;color:#fff;padding:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font:13px sans-serif}
-#ed button,#ed select{font:inherit;padding:6px 10px}[contenteditable]{outline:1px dashed #a8412a}main img{cursor:pointer}body{padding-bottom:130px}</style>
-<label>خط العناوين <select id="fh"></select></label><label>خط النص <select id="fb"></select></label>
-<button id="desc">وصف الصنف المحدد</button><button id="add">+ صنف</button><button id="del">حذف الصنف المحدد</button>
-<button id="pub">تنزيل الموقع للنشر</button><button id="save">حفظ نسخة للتعديل</button>
-<input type="file" accept="image/*" id="pick" hidden>
-<script id="edjs">
-(()=>{const $=s=>document.querySelector(s),E='header strong,header span,.hero span,.hero h1,.hero p,.orn,nav a,h2,h3,article b,footer .name';
-const F=['Amiri','Tajawal','Cairo','Almarai','Reem Kufi','El Messiri','Changa','Aref Ruqaa','Lalezar','IBM Plex Sans Arabic'];
-let target,card,dirty=false;
-const mark=()=>document.querySelectorAll(E).forEach(e=>e.contentEditable=true);mark();
-for(const [id,d] of [['fh','Amiri'],['fb','Tajawal']]){const s=$('#'+id);F.forEach(f=>s.add(new Option(f,f)));s.value=document.body.dataset[id]||d;s.onchange=font}
-function font(){const a=$('#fh').value,b=$('#fb').value;document.body.dataset.fh=a;document.body.dataset.fb=b;
-let l=$('#ufl');if(!l){l=document.createElement('link');l.id='ufl';l.rel='stylesheet';document.head.append(l);const s=document.createElement('style');s.id='ufs';document.head.append(s)}
-l.href='https://fonts.googleapis.com/css2?'+[...new Set([a,b])].map(f=>'family='+f.replace(/ /g,'+')).join('&')+'&display=swap';
-$('#ufs').textContent=`body,h2 small{font-family:'${b}',sans-serif!important}h1,h2,.orn,footer,.logo{font-family:'${a}',serif!important}`;dirty=true}
-document.addEventListener('input',()=>dirty=true);
-document.addEventListener('click',e=>{if(e.target.closest('#ed'))return;
-if(e.target.closest('a'))e.preventDefault();
-card=e.target.closest('article')||card;
-if(e.target.matches('main img')){target=e.target;$('#pick').click()}});
-$('#pick').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{const k=Math.min(1,1200/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);
-target.src=target.classList.contains('logo')?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.88);if(target.closest('article'))target.style.cssText='aspect-ratio:172/112;object-fit:cover';URL.revokeObjectURL(i.src);dirty=true};i.src=URL.createObjectURL(f);e.target.value=''};
-$('#desc').onclick=()=>{if(!card)return alert('اضغط على صنف أولاً');const v=prompt('وصف '+card.querySelector('h3').textContent,card.dataset.desc||'');if(v!==null){card.dataset.desc=v;dirty=true}};
-$('#add').onclick=()=>{if(!card)return alert('اضغط على صنف أولاً');const n=card.cloneNode(true);card.after(n);card=n;mark();dirty=true};
-$('#del').onclick=()=>{if(card&&confirm('حذف '+card.querySelector('h3').textContent+'؟')){card.remove();card=null;dirty=true}};
-function down(name,clean){const d=document.documentElement.cloneNode(true);d.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));if(clean)d.querySelector('#ed').remove();
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+d.outerHTML],{type:'text/html'}));a.download=name;a.click();dirty=false}
-$('#pub').onclick=()=>down('index.html',true);$('#save').onclick=()=>down('menu-editor.html',false);
-window.onbeforeunload=()=>dirty||undefined})();
-</script></div></body></html>
+document.querySelectorAll('article').forEach(a=>rv.observe(a))})()</script></body></html>
