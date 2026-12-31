@@ -199,6 +199,11 @@ let vid='',seen=false;try{vid=localStorage.getItem('vid')||Math.random().toStrin
 const ref=document.referrer,src=/instagram/i.test(ref)?'إنستغرام':/facebook|fb\./i.test(ref)?'فيسبوك':/tiktok/i.test(ref)?'تيك توك':/google/i.test(ref)?'جوجل':'رابط مباشر أو واتساب';
 if(!seen)post(api,JSON.stringify({type:'visit',vid,device:innerWidth<760?'جوال':'كمبيوتر',lang:document.documentElement.lang==='en'?'إنجليزي':'عربي',source:src}));
 document.addEventListener('click',e=>{const a=e.target.closest('article');if(!a||e.target.closest('button'))return;const h=a.querySelector('h3');post(api,JSON.stringify({type:'view',vid,item:(h.firstChild.ar||h.textContent).trim()}))})});</script>
+<script id="settings">addEventListener('DOMContentLoaded',()=>{const api=document.querySelector('main').dataset.api;if(!api||document.getElementById('ed'))return;
+const apply=s=>{if(!s)return;const ok=u=>/^(https:\/\/|img\/)/.test(u||''),b=document.getElementById('offers'),bi=b&&b.querySelector('img'),p=document.querySelector('.pl .pm');
+if(bi&&ok(s.banner))bi.src=s.banner;if(b&&s.show)b.hidden=s.show==='لا';if(p&&ok(s.hero))p.src=s.hero};
+try{apply(JSON.parse(localStorage.getItem('settings')))}catch(e){}
+fetch(api+'?settings=1',{credentials:'omit'}).then(r=>r.json()).then(s=>{if(Array.isArray(s))return;apply(s);try{localStorage.setItem('settings',JSON.stringify(s))}catch(e){}}).catch(()=>{})});</script>
 <script id="cart-js">addEventListener('DOMContentLoaded',()=>window.MENU_READY.then(()=>{document.querySelectorAll('article b').forEach(b=>b.classList.toggle('nop',!/[0-9٠-٩]/.test(b.textContent)));if(document.getElementById('ed'))return;
 document.querySelectorAll('.add,#bar,#cart,#pick').forEach(e=>e.remove());
 const en=()=>document.documentElement.lang==='en',L=(a,e)=>en()?e:a,cur=()=>L('جنيه','EGP');
